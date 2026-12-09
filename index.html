@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmad Farhan Portfolio</title>
+<meta name="claude:search" content="A short, photo-led sustainability portfolio built around tree growth rings. The home page has a scroll-drawn growth-ring timeline, then a sideways row of six story cards (about, experience, research, certifications, education, beyond work), each with a button that opens its own continuous scroll story: a stakeholder map that grows, a rotating 3D virus protein from the research project, a route drawn across a map of Peninsular Malaysia, and nine certification rings. Forest green with a bright new-leaf accent. Also known as a personal site, online CV or scrollytelling resume.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230e1a14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27%23a6d96a%27 stroke-width=%272%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27none%27 stroke=%27%23a6d96a%27 stroke-width=%272%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+/* Concept: growth rings. Home = short: the rings, six story cards, the ask.
+   Each card opens a story view with its own continuous scroll and one bespoke visual.
+   Colour: forest night ground, pale leaf paper, one new-leaf green accent (two lightnesses).
+   Type: Instrument Serif display, Hanken Grotesk text. */
+:root{--sc-canvas:#0e1a14;--sc-surface:#15261d;--sc-ink:#eef0e6;--sc-ink-soft:#b7c2b1;--sc-accent:#a6d96a;--sc-accent-ink:#0e1a14;
+  --sc-font-display:"Instrument Serif",Georgia,serif;--sc-font-text:"Hanken Grotesk",system-ui,sans-serif;
+  --sc-hairline:color-mix(in oklab,#eef0e6 16%,transparent);--sc-r-sm:2px;--sc-shadow-color:150 40% 4%;color-scheme:dark}
+.paper{--sc-canvas:#eef2ea;--sc-surface:#e1e8db;--sc-ink:#13201a;--sc-ink-soft:#4b5a50;--sc-accent:#2e6b2c;--sc-accent-ink:#eef2ea;
+  --sc-hairline:color-mix(in oklab,#13201a 16%,transparent);background:var(--sc-canvas);color:var(--sc-ink)}
+a{color:var(--sc-accent)}
+a[href],button:not(:disabled){cursor:pointer}
+.sc-display{font-weight:400;letter-spacing:-.01em}
+img{height:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:90;background:var(--sc-canvas);color:var(--sc-ink);padding:10px 14px}.skip:focus{left:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--sc-accent);color:var(--sc-accent-ink);font-weight:600;font-size:15px;text-decoration:none;border:0;transition:transform 140ms var(--sc-ease-out),filter 160ms var(--sc-ease-out)}
+.pill:hover{filter:brightness(1.1)}.pill:active{transform:scale(.97)}
+.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--sc-hairline);color:var(--sc-ink);text-decoration:none;font-weight:500;font-size:15px;background:color-mix(in oklab,var(--sc-canvas) 70%,transparent)}
+.ghost:hover{border-color:var(--sc-accent);color:var(--sc-accent)}.ghost:active{transform:scale(.97)}
+/* bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:var(--sc-z-chrome);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--sc-gutter);pointer-events:none}
+.bar>*{pointer-events:auto}
+.mark{font-family:var(--sc-font-display);font-size:24px;color:#eef0e6;text-decoration:none;text-shadow:0 1px 12px rgb(0 0 0 / .5)}
+.bar .right{display:flex;gap:8px;align-items:center}
+@media(max-width:560px){.bar .pill{padding:0 14px;font-size:14px}.mark{font-size:20px}.bar #barLinked{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+<header class="bar">
+  <a class="mark" href="#home" aria-label="Ahmad Farhan, home">Ahmad Farhan</a>
+  <div class="right"><a class="ghost" id="barBack" href="#home" hidden>All stories</a><a class="pill" id="barLinked" href="https://www.linkedin.com/in/ahmad-farhan-75a261257" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
+</header>
+<main id="main"></main>
+
+<!-- ====================================================================== HOME -->
+<template id="v-home">
+<style>
+.hero .sc-stage{background:#0b130f}
+.cover{position:absolute;inset:0;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.hero .cover img{object-position:58% 22%;transform:scale(calc(1.14 - var(--sc-p,0) * .12));transform-origin:58% 30%;filter:saturate(.9) brightness(.6)}
+.rings{position:absolute;top:54%;right:3vw;width:min(80vh,56vw);aspect-ratio:1;translate:0 -50%;z-index:2;pointer-events:none}
+.rings circle.ring{fill:none;stroke:#a6d96a;stroke-width:2.2}
+.rings circle.pith{fill:#a6d96a}
+.rings text{paint-order:stroke;stroke:#0b130f;stroke-width:5px;stroke-linejoin:round;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:17px;fill:#eef0e6;opacity:0}
+.rings text tspan{fill:#a6d96a;font-weight:600}
+.hero .sc-copy{z-index:4;max-width:min(36rem,48vw)}
+.hero h1{font-size:clamp(3.6rem,1.6rem + 7vw,8.4rem);line-height:.92;letter-spacing:-.025em;margin:0}
+.hero .role{margin:var(--sc-5) 0 0;font-size:var(--sc-t-lg);line-height:1.4;max-width:26em}
+.hero .hint{margin:var(--sc-4) 0 0;color:var(--sc-ink-soft);font-size:var(--sc-t-sm);max-width:30em}
+@media(max-width:860px){.rings{right:50%;top:34%;translate:50% -50%;width:min(118vw,72vh)}.rings text{font-size:24px}.hero .sc-copy{max-width:none}}
+/* teaser rail */
+.tz .sc-stage{background:var(--sc-surface);display:flex;align-items:center}
+.trail{gap:clamp(1rem,2.4vw,2rem);padding-inline:var(--sc-gutter);align-items:center}
+.trail>*{flex:none}
+.trail .lead{width:min(26rem,78vw);padding-right:var(--sc-5)}
+.trail .lead h2{font-size:var(--sc-t-3xl);line-height:1;margin:0}
+.trail .lead p{color:var(--sc-ink-soft);margin:var(--sc-4) 0 0}
+.slice{--i:0;width:min(20rem,74vw);display:flex;flex-direction:column;gap:var(--sc-3);transform:translateY(calc((1 - min(1, max(0, var(--sc-p,0) * 7 - var(--i)))) * 36px));transition:none}
+.disc{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:var(--sc-e3)}
+.disc img{width:100%;height:100%;object-fit:cover;transform:scale(1.08) rotate(calc(var(--sc-p,0) * 14deg - 7deg))}
+.disc svg{position:absolute;inset:0;width:100%;height:100%}
+.disc svg circle{fill:none;stroke:#eef0e6;stroke-opacity:.55;stroke-width:1}
+.disc .n{position:absolute;left:50%;top:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--sc-canvas);display:grid;place-items:center;font-family:var(--sc-font-display);font-size:30px;color:var(--sc-accent);box-shadow:var(--sc-e2)}
+.slice h3{font-family:var(--sc-font-display);font-weight:400;font-size:2rem;line-height:1.02;margin:var(--sc-3) 0 0}
+.slice p{margin:0;color:var(--sc-ink-soft);font-size:var(--sc-t-sm)}
+.slice .pill{align-self:flex-start;margin-top:var(--sc-2)}
+.trail .end{width:min(16rem,70vw);font-family:var(--sc-font-display);font-style:italic;font-size:var(--sc-t-xl);line-height:1.2}
+@media (prefers-reduced-motion:reduce){.slice{transform:none}.disc img{transform:scale(1.08)}}
+/* close */
+.close .sc-stage{background:#0b130f}
+.close .cover img{object-position:50% 30%;transform:scale(calc(1.08 - var(--sc-p,0) * .08));filter:brightness(.6)}
+.close .sc-copy{z-index:3;max-width:min(40rem,86vw)}
+.close .q{font-family:var(--sc-font-display);font-style:italic;font-size:var(--sc-t-xl);line-height:1.2;margin:0 0 var(--sc-5);color:#eef0e6}
+.close h2{font-size:var(--sc-t-3xl);line-height:1;margin:0}
+.close .sub{margin:var(--sc-4) 0 var(--sc-6)}
+.foot{position:absolute;left:var(--sc-gutter);right:var(--sc-gutter);bottom:var(--sc-4);z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13px;color:#d4dccf}
+@media(max-width:860px){.close .sc-copy{bottom:clamp(6.5rem,20vh,9rem)}}
+</style>
+<section class="hero" data-sc-act="pin" data-sc-span="1.6" aria-labelledby="name">
+  <div data-sc-stage id="heroStage" data-sc-verify-state="0">
+    <div class="cover" aria-hidden="true"><img src="img/rings1.webp" width="2000" height="1125" alt="" fetchpriority="high"></div>
+    <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
+    <svg class="rings" id="rings" viewBox="0 0 1000 1000" role="img" aria-labelledby="ringsT"><title id="ringsT">Career growth rings, one per milestone from 2016 to 2026</title></svg>
+    <div class="sc-copy sc-copy--lead">
+      <h1 class="sc-display" id="name"><em>Ahmad</em><br>Farhan</h1>
+      <p class="role">Sustainability Executive at Dialog Group Berhad. ESG reporting, IFRS S1 and S2, sustainability strategy.</p>
+      <p class="hint" id="ringNote"></p>
+    </div>
+  </div>
+</section>
+<section class="tz" id="stories" data-sc-act="pan" data-sc-span="2.8" aria-labelledby="h-stories">
+  <div data-sc-stage>
+    <div class="trail" data-sc-pan="0.03" id="trail">
+      <div class="lead"><h2 class="sc-display" id="h-stories">Six rings, <em>six stories</em></h2><p>Pick one. Each opens its own scroll story.</p></div>
+      <div class="end">Every ring is still growing.</div>
+    </div>
+  </div>
+</section>
+<section class="close" data-sc-act="pin" data-sc-span="1.2" aria-labelledby="h-contact" id="contact">
+  <div data-sc-stage>
+    <div class="cover" aria-hidden="true"><img src="img/sunforest.webp" width="1400" height="2100" alt="" loading="lazy"></div>
+    <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
+    <div class="sc-copy sc-copy--lead" data-sc-cue="0 1 0 0">
+      <p class="q">"ESG is no longer just about reporting, it's about performance management and decision-making."</p>
+      <h2 class="sc-display" id="h-contact">Let's talk <em>sustainability.</em></h2>
+      <p class="sub">Based in Petaling Jaya, Selangor, Malaysia.</p>
+      <a class="pill" href="https://www.linkedin.com/in/ahmad-farhan-75a261257" target="_blank" rel="noopener" data-sc-magnet="0.26" data-sc-rise="0">Message me on LinkedIn</a>
+    </div>
+    <footer class="foot"><span class="yr"></span><span>Photos on Unsplash by Gabriel Jimenez, Sushobhan Badhai, The Simple Travel, Mandy Naleli, Dan Roizer, Hannes Knutsson, Franziska, Energie-portal.sk and Anthony Camp. VP28 structure: RCSB PDB 2ED6.</span></footer>
+  </div>
+</section>
+</template>
+
+<!-- ============================================================ STORY SHELL -->
+<template id="v-story">
+<style>
+.sh .sc-stage{background:#0b130f}
+.sh .cover img{transform:scale(calc(1.04 + var(--sc-p,0) * .1));filter:brightness(.55) saturate(.95)}
+.sh .sc-copy{z-index:3;max-width:min(44rem,88vw)}
+.sh .kick{color:var(--sc-accent);font-weight:600;margin:0 0 var(--sc-3)}
+.sh h1{font-size:var(--sc-t-4xl);line-height:.95;margin:0;letter-spacing:-.02em}
+.sh .lede{font-size:var(--sc-t-lg);margin:var(--sc-4) 0 0;max-width:30em}
+/* pinned story act: visual + crossfading beats */
+.st .sc-stage{background:var(--sc-canvas)}
+.st .vis{position:absolute;inset:0;z-index:1}
+.st .beat{position:absolute;left:var(--sc-gutter);bottom:clamp(2.5rem,10vh,6rem);z-index:3;max-width:min(30rem,42vw);background:var(--sc-canvas);padding:var(--sc-5) var(--sc-6);border-left:2px solid var(--sc-accent);box-shadow:var(--sc-e2)}
+.st .beat .k{color:var(--sc-accent);font-weight:600;font-size:var(--sc-t-sm);margin:0}
+.st .beat h2{font-size:var(--sc-t-2xl);line-height:1.02;margin:var(--sc-2) 0 0}
+.st .beat p{margin:var(--sc-3) 0 0;color:var(--sc-ink)}
+.st .beat .y{color:var(--sc-ink-soft);font-size:var(--sc-t-sm);margin:var(--sc-2) 0 0}
+@media(max-width:860px){.st .beat{max-width:none;right:var(--sc-gutter);bottom:clamp(1.5rem,5vh,3rem);padding:var(--sc-4) var(--sc-5)}.st .beat h2{font-size:var(--sc-t-xl)}}
+/* flow sections inside stories */
+.sf{padding-block:var(--sc-section)}
+.sf h2{font-size:var(--sc-t-2xl);line-height:1;margin:0}
+.sf .intro{color:var(--sc-ink-soft);max-width:40em;margin:var(--sc-3) 0 0}
+.en{list-style:none;margin:var(--sc-7) 0 0;padding:0;max-width:60rem}
+.en>li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:4px var(--sc-6);padding:var(--sc-6) 0;border-top:1px solid var(--sc-hairline)}
+.en .when{font-size:var(--sc-t-sm);color:var(--sc-ink-soft);padding-top:8px}
+.en h3{font-family:var(--sc-font-display);font-weight:400;font-size:var(--sc-t-xl);line-height:1.1;margin:0}
+.en .org{font-weight:600;font-size:var(--sc-t-sm);color:var(--sc-accent);margin-top:6px}
+.en ul{margin:var(--sc-3) 0 0;padding-left:1.1em;color:var(--sc-ink-soft);max-width:64ch}.en ul li{margin:4px 0}
+@media(max-width:600px){.en>li{grid-template-columns:1fr}.en .when{padding:0}}
+.band{position:relative;height:min(70vh,640px);overflow:hidden;margin:0}
+.band img{width:100%;height:100%;object-fit:cover}
+.band figcaption{position:absolute;left:var(--sc-gutter);bottom:var(--sc-4);font-size:var(--sc-t-sm);color:#eef0e6;text-shadow:0 1px 8px rgb(0 0 0 / .7)}
+/* next */
+.nx{padding-block:var(--sc-9) var(--sc-10);border-top:1px solid var(--sc-hairline)}
+.nx .row{display:flex;flex-wrap:wrap;gap:var(--sc-4) var(--sc-6);align-items:center;justify-content:space-between}
+.nx p{margin:0;color:var(--sc-ink-soft)}
+.nx h2{font-size:var(--sc-t-3xl);line-height:1;margin:var(--sc-2) 0 0}
+.nx .btns{display:flex;flex-wrap:wrap;gap:var(--sc-3)}
+</style>
+<section class="sh" data-sc-act="pin" data-sc-span="1.3" aria-labelledby="sTitle">
+  <div data-sc-stage>
+    <div class="cover" aria-hidden="true"><img id="sImg" src="" alt=""></div>
+    <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
+    <div class="sc-copy sc-copy--lead">
+      <p class="kick" id="sKick"></p>
+      <h1 class="sc-display" id="sTitle"></h1>
+      <p class="lede" id="sLede"></p>
+    </div>
+  </div>
+</section>
+<div id="sBody"></div>
+<section class="nx" aria-labelledby="nxT">
+  <div class="sc-wrap row">
+    <div><p>Next story</p><h2 class="sc-display" id="nxT"></h2></div>
+    <div class="btns"><a class="pill" id="nxGo" href="#">Read it</a><a class="ghost" href="#home">All stories</a></div>
+  </div>
+</section>
+</template>
+
+<script>
+{
+/* ======================================================================
+   SITE: all content lives here. Edit text, add items, reorder stories.
+   Stories render in this order on the home rail. Each story's "beats"
+   appear one after another in its pinned scene.
+   Photos: put a file in img/ and set its name; leave "" for none.
+   ====================================================================== */
+window.SITE = {
+  linkedin: "https://www.linkedin.com/in/ahmad-farhan-75a261257",
+  milestones: [
+    { year:"2016", label:"SM Sains Tapah" },
+    { year:"2021", label:"Foundation in Medicine, IIUM" },
+    { year:"2022", label:"Biotechnology, IIUM" },
+    { year:"2023", label:"Yayasan Sime Darby scholar" },
+    { year:"2026", label:"Sustainability Intern, Dialog" },
+    { year:"2026", label:"Sustainability Executive, Dialog" }
+  ],
+  stories: [
+    { id:"about", title:"At the heartwood", teaser:"Sustainability Executive at Dialog Group Berhad, with roots in environmental biotechnology.", button:"Read my story", img:"ahmad-farhan.jpg", hero:"rings1.webp",
+      kicker:"About", lede:"Four rings: a science school, a lab, a company, and a belief about what ESG is for.", visual:"about",
+      beats:[
+        { k:"Ring one", h:"Early roots in science", b:"I am Ahmad Farhan, based in Petaling Jaya, Malaysia. My first ring formed at SM Sains Tapah, a science boarding school, and continued through a foundation in medicine." },
+        { k:"Ring two", h:"Biotechnology, and a guitar", b:"Then a degree in environmental biotechnology at IIUM as a Yayasan Sime Darby scholar. Outside the lab, I was lead guitarist in my university band." },
+        { k:"Ring three", h:"Into sustainability at Dialog", b:"In February 2026 I joined Dialog Group Berhad as a sustainability intern. Since September 2026 I have been a Sustainability Executive, working on stakeholder expectations, policies and strategy." },
+        { k:"Ring four", h:"What I believe ESG is for", b:"ESG is no longer just about reporting. It is about performance management and decision-making, and its future lies in combining data, technology and business strategy." }
+      ]},
+    { id:"experience", title:"The outer ring", teaser:"Intern in February 2026, Sustainability Executive by September.", button:"Read the experience story", img:"tanks.webp", hero:"tanks.webp",
+      kicker:"Experience", lede:"Dialog Group Berhad, 2026. How the work widened from compliance to strategy.", visual:"stakeholders",
+      beats:[
+        { k:"Feb 2026", h:"Starting on-site at Dialog", b:"I joined Dialog Group Berhad, a Malaysian oil and gas tank terminals company, as a Sustainability Intern. The first ring was regulatory compliance under IFRS S1 and S2." },
+        { k:"Investors and ratings", h:"Reading what investors expect", b:"I studied the stakeholder policies of EPF and PNB, and worked across rating agencies: MSCI, FTSE, Sustainalytics, CDP and EcoVadis." },
+        { k:"Across teams", h:"Reports, data and suppliers", b:"I gathered cross-functional data, worked on the social impact framework and ESG supplier engagement, and wrote narrative for the sustainability and social impact reports." },
+        { k:"Sep 2026", h:"Sustainability Executive", b:"Promoted to a hybrid role in Damansara. My focus widened to stakeholder expectations across financial institutions, rating agencies, shareholders, regulators, customers and clients." },
+        { k:"Strategy", h:"Policies, strategy and risk", b:"I now handle policies management, sustainability strategy and the socio-economic framework, with working knowledge of sustainability-related and climate-related risks and opportunities." },
+        { k:"Nov 2026", h:"Learning from other industries", b:"At MGTC training on nature-related risks and opportunities, I was among the youngest practitioners in the room. The best lessons came from peers in other industries." }
+      ],
+      list:"experience" },
+    { id:"research", title:"Beneath the bark", teaser:"My final-year project: how shrimp immune proteins might bind a deadly virus.", button:"Read the research story", img:"shrimp.webp", hero:"mangrove.webp",
+      kicker:"Research", lede:"In silico exploration of C-type lectin interactions with WSSV envelope proteins. IIUM, Mar 2025 to Jan 2026.", visual:"protein",
+      beats:[
+        { k:"The threat", h:"A virus that empties shrimp ponds", b:"White Spot Syndrome Virus is a major pathogen in shrimp aquaculture. My final-year project asked how the shrimp's own immune proteins might stop it." },
+        { k:"The target", h:"Envelope proteins VP24, VP26, VP28", b:"I focused on the virus's outer coat. Its envelope proteins VP24, VP26 and VP28 are involved when the virus infects shrimp cells. The structure turning here is VP28." },
+        { k:"The defence", h:"C-type lectins", b:"Shrimp rely on innate immunity, including C-type lectins: carbohydrate-binding proteins that help recognise invaders. I explored how they interact with the viral proteins." },
+        { k:"Step one", h:"Docking: will they fit?", b:"Molecular docking predicts how a lectin and a viral protein might fit together, and where on the surface they would meet." },
+        { k:"Step two", h:"Dynamics: will they hold?", b:"Molecular dynamics then follows that pairing over simulated time, to see how the interaction behaves once it forms." },
+        { k:"Why it matters", h:"Toward antiviral strategies", b:"Mapping these interactions in silico can point to how lectins might neutralise the virus, and support future antiviral strategies or vaccine design for shrimp." }
+      ]},
+    { id:"certifications", title:"Marks of growth", teaser:"Nine certifications in 2026, from IFRS S1 and S2 to nature-related risk.", button:"See all nine", img:"leaf.webp", hero:"leaf.webp",
+      kicker:"Certifications", lede:"Nine credentials in one year, each one a ring. Scroll to grow them.", visual:"certs" },
+    { id:"education", title:"The inner rings", teaser:"Tapah to Gambang to Kuantan: science school, foundation, biotechnology.", button:"Follow the route", img:"seedlings.webp", hero:"seedlings.webp",
+      kicker:"Education", lede:"Four stops across Peninsular Malaysia. Scroll to draw the route.", visual:"map",
+      stops:[
+        { place:"SM Sains Tapah", area:"Tapah, Perak", lat:4.218, lon:101.284, years:"Feb 2016 to Feb 2021", h:"Roots in boarding-school science", b:"Pure science stream at a government science boarding school. SPM 9A, PT3 10A. Debate and Jambore were my earliest rings.", photo:"" },
+        { place:"IIUM Centre for Foundation Studies", area:"Gambang, Pahang", lat:3.71, lon:103.10, years:"Aug 2021 to Jul 2022", h:"A foundation year, then a turn", b:"Foundation in Medicine on the Dean's List, with peer support and band. After that year I changed direction toward environmental science.", photo:"" },
+        { place:"IIUM Kuantan", area:"Bandar Indera Mahkota, Pahang", lat:3.83, lon:103.29, years:"Aug 2022 to 2026", h:"Environmental biotechnology", b:"Bachelor of Biotechnology, Rector's List, Yayasan Sime Darby scholar from Oct 2023. Lead guitarist at the IIUM 40th Anniversary Royal Concert.", photo:"" },
+        { place:"Dialog Group Berhad", area:"Damansara, Selangor", lat:3.15, lon:101.61, years:"2026", h:"Where study branched into work", b:"Every ring from Perak and Pahang led here: a sustainability career at Dialog Group Berhad.", photo:"" }
+      ],
+      list:"education" },
+    { id:"beyond", title:"Beyond the trunk", teaser:"Volunteering, photography, a royal concert, and the skills I use every day.", button:"Read what else I do", img:"sunforest.webp", hero:"sunforest.webp",
+      kicker:"Beyond work", lede:"The rings that don't show on a job title.", visual:"beyond" }
+  ],
+  experience: [
+    { when:"Sep 2026 to now", role:"Sustainability Executive", org:"Dialog Group Berhad · Damansara, hybrid", points:["Stakeholder expectations analysis across financial institutions, rating agencies, shareholders, regulators, and customers and clients","Policy management, sustainability strategy and a socio-economic framework","Working knowledge of SRRO and CRRO"] },
+    { when:"Feb 2026 to Aug 2026", role:"Sustainability Intern", org:"Dialog Group Berhad · on-site", points:["Regulatory compliance with IFRS S1 and S2, stakeholder policies (EPF, PNB) and rating agencies (MSCI, FTSE, Sustainalytics, CDP, EcoVadis)","Wrote narrative for the sustainability and social impact reports","Social impact framework, cross-functional data and ESG supplier engagement"] },
+    { when:"Oct 2023 to Aug 2026", role:"Yayasan Sime Darby Scholar", org:"Yayasan Sime Darby", points:[] }
+  ],
+  stakeholders: ["Financial institutions","Rating agencies","Shareholders","Regulators","Customers and clients"],
+  agencies: ["MSCI","FTSE","Sustainalytics","CDP","EcoVadis","EPF","PNB"],
+  certGroups: ["Reporting foundations", "Industry, people and honest claims", "Nature and data"],
+  certifications: [
+    { title:"IFRS Certificate Program (IFRS S1 and S2)", by:"IFRS Foundation", date:"Mar 2026" },
+    { title:"Certificate in ESG Reporting", by:"The ESG Institute", date:"Jun 2026", id:"cert_zpfc3tkv" },
+    { title:"ISO 14001:2015 Environmental Management Systems", by:"Alison", date:"Jul 2026", id:"7501-59471431" },
+    { title:"Behind Every Oil and Gas Project", by:"Faazmiar Technology", date:"Jul 2026" },
+    { title:"Understanding the Impact of \"S\" in ESG", by:"Social Value Malaysia", date:"Jul 2026" },
+    { title:"Dissecting Sustainability: Unmasking Greenwashing Practices", by:"Institut Sultan Iskandar", date:"Jul 2026" },
+    { title:"Managing and Reporting on Nature", by:"United Nations Sustainable Stock Exchanges Initiative", date:"Aug 2026" },
+    { title:"ESG and Sustainability Analytics", by:"Microsoft", date:"Sep 2026", id:"9SCF0APK49LU" },
+    { title:"Nature-Related Risks and Opportunities (TNFD training)", by:"Malaysian Green Technology and Climate Change Corporation (MGTC)", date:"Nov 2026" }
+  ],
+  education: [
+    { when:"Aug 2022 to 2026", role:"Bachelor of Biotechnology (Environmental Biotechnology)", org:"International Islamic University Malaysia (IIUM)", points:["Rector's List"] },
+    { when:"Aug 2021 to Jul 2022", role:"Foundation in Medicine", org:"International Islamic University Malaysia (IIUM)", points:["Dean's List"] },
+    { when:"Feb 2016 to Feb 2021", role:"Pure Science", org:"SM Sains Tapah", points:["SPM 9A, PT3 10A"] }
+  ],
+  beyond: [
+    { when:"Oct 2023 to Jul 2024", role:"Band Manager and lead guitarist", org:"IIUM · Kuantan, Pahang", points:["Represented the club at the IIUM 40th Anniversary Royal Concert, performing for Pahang royalty alongside IIUM Gombak"] },
+    { when:"Jul 2026 to now", role:"Volunteer", org:"Dialog Group Berhad", points:[] },
+    { when:"Jul 2025", role:"Photographer", org:"Yayasan Health On World (YHOW)", points:[] }
+  ],
+  skills: [
+    { name:"Sustainability and reporting", items:["IFRS S1","IFRS S2","ESG reporting","Corporate sustainability","Stakeholder engagement","Benchmarking"] },
+    { name:"Ways of working", items:["Project management","Analytical skills","Microsoft Excel","Microsoft PowerPoint"] },
+    { name:"Science and research", items:["Biotechnology","Aseptic technique","Molecular docking","Molecular dynamics"] }
+  ]
+};
+}
+</script>
+
+<script>
+{
+const S = window.SITE;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NS = "http://www.w3.org/2000/svg";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const main = document.getElementById("main");
+const entries = l => l.map(i=>`<li><div class="when">${esc(i.when)}</div><div><h3>${esc(i.role)}</h3><div class="org">${esc(i.org)}</div>${i.points?.length?`<ul>${i.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}</div></li>`).join("");
+const I = n => (window.IMG && window.IMG[n]) || "img/" + n;
+const ease = t => 1 - Math.pow(1 - t, 3);
+const clamp01 = v => Math.min(Math.max(v, 0), 1);
+let inst = null, loops = [];
+
+/* run fn(p) every frame from a section's --sc-p; stopped on view change */
+function drive(section, fn, stateEl) {
+  if (reduce) { fn(1); if (stateEl) stateEl.setAttribute("data-sc-verify-state", "reduced"); return; }
+  let alive = true, last = -1;
+  const tick = () => { if (!alive) return; const p = parseFloat(section.style.getPropertyValue("--sc-p")) || 0;
+    if (Math.abs(p - last) > 0.0004) { last = p; fn(p); if (stateEl) stateEl.setAttribute("data-sc-verify-state", Math.round(p * 30)); }
+    requestAnimationFrame(tick); };
+  fn(0); requestAnimationFrame(tick);
+  loops.push(() => { alive = false; });
+}
+
+/* ---------- growth rings (home) ---------- */
+function growthRings(svg, items, opts = {}) {
+  const n = items.length, rings = [];
+  const pith = document.createElementNS(NS, "circle");
+  pith.setAttribute("class", "pith"); pith.setAttribute("cx", 500); pith.setAttribute("cy", 500); pith.setAttribute("r", 7); svg.appendChild(pith);
+  items.forEach((m, i) => {
+    const r = (opts.r0 ?? 70) + i * ((opts.rMax ?? 470) - (opts.r0 ?? 70)) / Math.max(n - 1, 1), len = 2 * Math.PI * r;
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("class", "ring"); c.setAttribute("cx", 500); c.setAttribute("cy", 500); c.setAttribute("r", r.toFixed(1)); c.setAttribute("transform", "rotate(-90 500 500)");
+    c.style.strokeDasharray = len.toFixed(1); c.style.strokeDashoffset = len.toFixed(1); c.style.opacity = (0.45 + 0.55 * (i + 1) / n).toFixed(2);
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", 514); t.setAttribute("y", (500 - r - 8).toFixed(1));
+    t.innerHTML = `<tspan>${esc(m.year)}</tspan> ${esc(m.label)}`;
+    svg.append(c, t); rings.push({ c, t, len });
+  });
+  return p => {
+    const a = 0.04, b = 0.86, win = (b - a) / n * 1.35; let done = 0;
+    rings.forEach((r, i) => {
+      const t = ease(clamp01((p - (a + (b - a - win) * (i / Math.max(n - 1, 1)))) / win));
+      r.c.style.strokeDashoffset = (r.len * (1 - t)).toFixed(1); r.t.style.opacity = clamp01((t - 0.6) / 0.4).toFixed(2); if (t >= 1) done++;
+    });
+    return done;
+  };
+}
+
+/* ---------- views ---------- */
+function viewHome() {
+  main.appendChild(document.getElementById("v-home").content.cloneNode(true));
+  const hero = main.querySelector(".hero"), stage = document.getElementById("heroStage"), note = document.getElementById("ringNote");
+  if (reduce) hero.setAttribute("data-sc-span", "1.2");
+  const drawRings = growthRings(document.getElementById("rings"), S.milestones);
+  drive(hero, p => { const d = drawRings(p); const M = S.milestones;
+    note.textContent = d ? `${d} of ${M.length} rings: ${M[d-1].year}, ${M[d-1].label}.` : "Scroll to grow the rings: one for every milestone since 2016."; }, stage);
+  const trail = document.getElementById("trail"), end = trail.querySelector(".end");
+  S.stories.forEach((s, i) => {
+    const el = document.createElement("article"); el.className = "slice"; el.style.setProperty("--i", i);
+    const rings = Array.from({ length: 5 }, (_, k) => `<circle cx="50" cy="50" r="${(18 + k * 7.5).toFixed(1)}"/>`).join("");
+    el.innerHTML = `<div class="disc"><img src="${I(s.img)}" alt="" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">${rings}</svg><span class="n" aria-hidden="true">${i + 1}</span></div>
+      <h3>${esc(s.title)}</h3><p>${esc(s.teaser)}</p><a class="pill" href="#${esc(s.id)}">${esc(s.button)}</a>`;
+    trail.insertBefore(el, end);
+  });
+  /* keyboard: focusing a card scrolls the page until the rail has slid it into view */
+  const tz = document.getElementById("stories");
+  trail.addEventListener("focusin", e => {
+    const card = e.target.closest(".slice"); if (!card || reduce) return;
+    const travel = Math.max(trail.scrollWidth - innerWidth, 1), want = clamp01((card.offsetLeft + card.offsetWidth / 2 - innerWidth / 2) / travel);
+    window.scrollTo({ top: tz.offsetTop + want * Math.max(tz.offsetHeight - innerHeight, 1), behavior: "instant" });
+  });
+  main.querySelector(".yr").textContent = `© ${new Date().getFullYear()} Ahmad Farhan`;
+}
+
+function viewStory(id) {
+  const idx = S.stories.findIndex(s => s.id === id), s = S.stories[idx];
+  main.appendChild(document.getElementById("v-story").content.cloneNode(true));
+  const img = document.getElementById("sImg"); img.src = I(s.hero); img.setAttribute("fetchpriority", "high");
+  document.getElementById("sKick").textContent = `${s.kicker} · Story ${idx + 1} of ${S.stories.length}`;
+  document.getElementById("sTitle").textContent = s.title;
+  document.getElementById("sLede").textContent = s.lede;
+  const nx = S.stories[(idx + 1) % S.stories.length];
+  document.getElementById("nxT").textContent = nx.title; document.getElementById("nxGo").href = "#" + nx.id; document.getElementById("nxGo").textContent = nx.button;
+  const body = document.getElementById("sBody");
+  (VISUALS[s.visual] || VISUALS.about)(body, s);
+}
+
+/* pinned scene with crossfading beat cards over a visual */
+function scene(body, beats, visHTML, opts = {}) {
+  const n = beats.length, span = (opts.span ?? (1.2 + n * 0.75)) * (reduce ? 0.6 : 1);
+  const sec = document.createElement("section");
+  sec.className = "st" + (opts.cls ? " " + opts.cls : ""); sec.setAttribute("data-sc-act", "pin"); sec.setAttribute("data-sc-span", span.toFixed(2)); sec.setAttribute("aria-label", opts.label || "Story");
+  const w = 1 / n;
+  sec.innerHTML = `<div data-sc-stage><div class="vis">${visHTML}</div>${beats.map((b, i) => {
+    /* hand-off, not overlap: each card leaves just before the next arrives, so two never stack */
+    const a = i * w + 0.008, z = (i + 1) * w - 0.008;
+    const cue = i === 0 ? `0 ${z.toFixed(3)} 0 0.16` : i === n - 1 ? `${a.toFixed(3)} 1 0.16 0.001` : `${a.toFixed(3)} ${z.toFixed(3)} 0.16 0.16`;
+    return `<article class="beat" data-sc-cue="${cue}">${b.k ? `<p class="k">${esc(b.k)}</p>` : ""}<h2 class="sc-display">${esc(b.h)}</h2>${b.y ? `<p class="y">${esc(b.y)}</p>` : ""}<p>${esc(b.b)}</p></article>`; }).join("")}</div>`;
+  body.appendChild(sec);
+  return sec;
+}
+function flowList(body, title, intro, items, paper = true) {
+  const sec = document.createElement("section"); sec.className = "sf" + (paper ? " paper" : "");
+  sec.innerHTML = `<div class="sc-wrap"><h2 class="sc-display">${title}</h2>${intro ? `<p class="intro">${esc(intro)}</p>` : ""}<ol class="en" data-sc-in>${entries(items)}</ol></div>`;
+  body.appendChild(sec); return sec;
+}
+function band(body, src, w, h, alt, cap, reveal = "up") {
+  const f = document.createElement("section"); f.setAttribute("data-sc-act", "flow"); f.setAttribute("aria-label", alt);
+  f.innerHTML = `<figure class="band" data-sc-reveal="${reveal}" data-sc-reveal-at="0.04 0.34"><img src="${I(src)}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
+  body.appendChild(f);
+}
+
+const VISUALS = {
+  /* ---- About: portrait in a ring, quote last ---- */
+  about(body, s) {
+    const vis = `<style>.ab .vis{display:grid;place-items:center end;padding-right:var(--sc-gutter)}
+      .ab .por{position:relative;width:min(34rem,42vw);aspect-ratio:1}
+      .ab .por .ph{position:absolute;inset:14%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:var(--sc-e3)}
+      .ab .por .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(calc(1.15 - var(--sc-p,0) * .15))}
+      .ab .por svg{position:absolute;inset:0;width:100%;height:100%}
+      .ab .por svg circle{fill:none;stroke:var(--sc-accent);stroke-width:1.4}
+      @media(max-width:860px){.ab .vis{place-items:start center;padding:14vh 0 0}.ab .por{width:min(80vw,46vh)}}</style>
+      <div class="por"><div class="ph"><img src="${I("ahmad-farhan.jpg")}" width="720" height="931" alt="Portrait of Ahmad Farhan in a dark suit and glasses"></div><svg viewBox="0 0 100 100" aria-hidden="true" id="abR"></svg></div>`;
+    const sec = scene(body, s.beats, vis, { cls: "ab", label: "About Ahmad" });
+    const svg = sec.querySelector("#abR"), cs = [];
+    for (let k = 0; k < s.beats.length; k++) { const c = document.createElementNS(NS, "circle"); const r = 37 + k * 4; c.setAttribute("cx", 50); c.setAttribute("cy", 50); c.setAttribute("r", r); c.setAttribute("transform", "rotate(-90 50 50)"); const L = 2 * Math.PI * r; c.style.strokeDasharray = L; c.style.strokeDashoffset = L; c._L = L; svg.appendChild(c); cs.push(c); }
+    drive(sec, p => cs.forEach((c, k) => { const t = ease(clamp01((p - k / cs.length) * cs.length)); c.style.strokeDashoffset = (c._L * (1 - t)).toFixed(2); }), sec.querySelector("[data-sc-stage]"));
+    const sk = document.createElement("section"); sk.className = "sf paper";
+    sk.innerHTML = `<div class="sc-wrap"><h2 class="sc-display">What I <em>work</em> with</h2><dl class="sk" data-sc-in style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--sc-7) var(--sc-8);margin:var(--sc-7) 0 0">${S.skills.map(g=>`<div><dt style="font-weight:600;color:var(--sc-accent);padding-bottom:var(--sc-3);margin-bottom:var(--sc-3);border-bottom:1px solid var(--sc-hairline)">${esc(g.name)}</dt>${g.items.map(t=>`<dd style="margin:0;padding:4px 0;font-family:var(--sc-font-display);font-size:1.45rem;line-height:1.2">${esc(t)}</dd>`).join("")}</div>`).join("")}</dl></div>`;
+    body.appendChild(sk);
+  },
+  /* ---- Experience: a stakeholder map that grows outward ---- */
+  stakeholders(body, s) {
+    const stake = S.stakeholders, ag = S.agencies;
+    const vis = `<style>.ex .vis{display:grid;place-items:center end;padding-right:var(--sc-gutter)}
+      .ex svg.map{width:min(92vh,58vw);height:auto;overflow:visible}
+      .ex .orb{fill:none;stroke:var(--sc-hairline);stroke-width:1.2}
+      .ex .core{fill:var(--sc-accent)}
+      .ex .node circle{fill:var(--sc-surface);stroke:var(--sc-accent);stroke-width:1.6}
+      .ex .node text{font-family:"Hanken Grotesk",sans-serif;font-size:24px;paint-order:stroke;stroke:var(--sc-canvas);stroke-width:6px;fill:var(--sc-ink);text-anchor:middle}
+      .ex .ag text{font-size:20px;fill:var(--sc-ink-soft)}
+      .ex .link{stroke:var(--sc-accent);stroke-opacity:.5;stroke-width:1.2}
+      .ex .role{font-family:"Instrument Serif",serif;font-size:30px;fill:#0e1a14;text-anchor:middle}
+      @media(max-width:860px){.ex .vis{place-items:start center;padding-top:9vh}.ex svg.map{width:min(108vw,56vh)}}</style>
+      <svg class="map" viewBox="-60 -60 880 880" role="img" aria-label="Map of the stakeholders the role covers"><g id="exG"></g></svg>`;
+    const sec = scene(body, s.beats, vis, { cls: "ex", label: "Experience at Dialog" });
+    const g = sec.querySelector("#exG"), cx = 380, cy = 380;
+    const put = (tag, attrs, parent = g) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+    put("circle", { class: "orb", cx, cy, r: 170 }); put("circle", { class: "orb", cx, cy, r: 300 });
+    const core = put("circle", { class: "core", cx, cy, r: 62 });
+    const role = put("text", { class: "role", x: cx, y: cy + 10 }); role.textContent = "Intern";
+    const nodes = [];
+    stake.forEach((name, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / stake.length, x = cx + Math.cos(a) * 300, y = cy + Math.sin(a) * 300;
+      const ln = put("line", { class: "link", x1: cx, y1: cy, x2: x, y2: y }); const gg = put("g", { class: "node" }); put("circle", { cx: x, cy: y, r: 20 }, gg);
+      const t = put("text", { x, y: y + (y > cy ? 50 : -34) }, gg); t.textContent = name; nodes.push({ ln, gg, L: 300, kind: "s" }); });
+    ag.forEach((name, i) => { const a = -Math.PI / 2 + (i + .5) * 2 * Math.PI / ag.length, x = cx + Math.cos(a) * 170, y = cy + Math.sin(a) * 170;
+      const gg = put("g", { class: "node ag" }); put("circle", { cx: x, cy: y, r: 11 }, gg); const t = put("text", { x, y: y + (y > cy ? 36 : -20) }, gg); t.textContent = name; nodes.push({ gg, kind: "a" }); });
+    nodes.forEach(n => { n.gg.style.opacity = 0; if (n.ln) { n.ln.style.strokeDasharray = 300; n.ln.style.strokeDashoffset = 300; } });
+    drive(sec, p => {
+      /* beats 1-3: intern, agencies appear; beats 4-6: executive, stakeholders link out */
+      const ags = nodes.filter(n => n.kind === "a"), sts = nodes.filter(n => n.kind === "s");
+      ags.forEach((n, i) => { n.gg.style.opacity = clamp01((p - 0.12 - i * 0.03) * 8).toFixed(2); });
+      sts.forEach((n, i) => { const t = ease(clamp01((p - 0.5 - i * 0.05) * 6)); n.ln.style.strokeDashoffset = (300 * (1 - t)).toFixed(1); n.gg.style.opacity = clamp01((t - .6) / .4).toFixed(2); });
+      role.textContent = p >= 0.5 ? "Executive" : "Intern";
+      core.setAttribute("r", (62 + 26 * ease(clamp01((p - 0.48) * 6))).toFixed(1));
+    }, sec.querySelector("[data-sc-stage]"));
+    band(body, "canopyup.webp", 1800, 1200, "Looking up into a tall rainforest canopy in Malaysia", "The roles, in full");
+    flowList(body, "Roles", "Most recent first.", S.experience);
+  },
+  /* ---- Research: VP28 in 3D, a lectin docks ---- */
+  protein(body, s) {
+    const vis = `<style>.rs .sc-stage{background:radial-gradient(120% 90% at 70% 45%,#183226,#0b130f 70%)}
+      .rs .vis{inset:0}
+      .rs #mol{position:absolute;right:0;top:0;width:min(100vw,70vw);height:100%}
+      .rs .lect{position:absolute;left:calc(34vw + var(--dock,0) * 16vw);top:calc(14vh + var(--dock,0) * 18vh);width:min(14vw,150px);opacity:var(--lo,0);transform:rotate(calc(var(--dock,0) * -25deg));z-index:2;pointer-events:none}
+      .rs .lect path{fill:var(--sc-accent);fill-opacity:.85}
+      .rs .tag{position:absolute;left:var(--sc-gutter);top:11vh;z-index:2;font-size:var(--sc-t-sm);color:var(--sc-ink-soft);max-width:22rem;margin:0}
+      .rs .tag b{color:var(--sc-ink);font-weight:600}
+      .rs .fallback{position:absolute;right:10vw;top:30vh;color:var(--sc-ink-soft);max-width:20rem}
+      @media(max-width:860px){.rs #mol{width:100vw;top:8vh;height:52%}.rs .lect{left:calc(4vw + var(--dock,0) * 20vw);top:calc(20vh + var(--dock,0) * 8vh);width:20vw}.rs .tag{top:auto;bottom:calc(clamp(1.5rem,5vh,3rem) + 15.5rem);font-size:13px}}</style>
+      <div id="mol" aria-hidden="true"></div>
+      <svg class="lect" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8c20 0 38 14 40 34 2 16-8 24-4 38 4 13-10 30-30 30-18 0-26-12-38-16C14 90 8 76 10 60 12 42 24 34 30 24 36 14 46 8 60 8Z"/></svg>
+      <p class="tag"><b>VP28</b>, WSSV envelope protein<br>Crystal structure, RCSB PDB 2ED6<br><span id="lectTag" style="opacity:0">Green shape: a C-type lectin, drawn to illustrate docking</span></p>`;
+    const sec = scene(body, s.beats, vis, { cls: "rs", label: "Research: VP28 and C-type lectins" });
+    const stage = sec.querySelector("[data-sc-stage]"), molEl = sec.querySelector("#mol"), lectTag = sec.querySelector("#lectTag");
+    let viewer = null, lastP = 0;
+    const start = () => {
+      try {
+        viewer = $3Dmol.createViewer(molEl, { backgroundAlpha: 0, antialias: true });
+        viewer.addModel(window.VP28_PDB, "pdb");
+        viewer.setStyle({}, { cartoon: { colorscheme: { prop: "b", gradient: "linear", min: 0, max: 80, colors: ["#3f7d3a", "#a6d96a", "#e8f5c8"] } } });
+        viewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.95 } });
+        viewer.zoomTo(); viewer.zoom(0.9); viewer.render();
+      } catch (e) { console.error(e); molEl.innerHTML = `<p class="fallback">The 3D structure could not load on this device.</p>`; viewer = null; }
+    };
+    if (window.$3Dmol && window.VP28_PDB) start();
+    else loadScripts(["lib/vp28.js", "lib/3Dmol-min.js"]).then(start).catch(() => { molEl.innerHTML = `<p class="fallback">The 3D structure could not load right now.</p>`; });
+    drive(sec, p => {
+      if (viewer) { const d = (p - lastP) * 540; if (Math.abs(d) > 0.01) { viewer.rotate(d, "y"); viewer.render(); } }
+      lastP = p;
+      const dock = ease(clamp01((p - 0.5) / 0.3));
+      stage.style.setProperty("--dock", dock.toFixed(3));
+      stage.style.setProperty("--lo", clamp01((p - 0.34) * 6).toFixed(2));
+      lectTag.style.opacity = clamp01((p - 0.34) * 6).toFixed(2);
+    }, stage);
+    band(body, "shrimp.webp", 1800, 1200, "Shrimp in a container at a market", "Shrimp: the animal the research aims to protect", "left");
+    const sum = document.createElement("section"); sum.className = "sf paper";
+    sum.innerHTML = `<div class="sc-wrap"><h2 class="sc-display">The project</h2><p class="intro">In silico exploration of C-type lectin interactions with WSSV envelope proteins: mechanisms of viral neutralization and infection inhibition. Final-year research at IIUM, Mar 2025 to Jan 2026.</p><ol class="en" data-sc-in>${entries([{ when:"Methods", role:"Molecular docking, molecular dynamics, bioinformatics", org:"Targets: VP24, VP26, VP28", points:[] }])}</ol></div>`;
+    body.appendChild(sum);
+  },
+  /* ---- Certifications: nine rings, one per credential ---- */
+  certs(body, s) {
+    const C = S.certifications;
+    /* cards carry three credentials each, in date order; the rings still draw one per credential */
+    const groups = [];
+    for (let i = 0; i < C.length; i += 3) groups.push(C.slice(i, i + 3));
+    const beats = groups.map(g => ({ k: g[0].date === g[g.length - 1].date ? g[0].date : `${g[0].date} to ${g[g.length - 1].date}`, h: (S.certGroups || [])[groups.indexOf(g)] || "Certifications", b: g.map(c => `${c.title}: ${c.by}${c.id ? ` (credential ID ${c.id})` : ""}.`).join(" ") }));
+    const vis = `<style>.ce .vis{display:grid;place-items:center end;padding-right:var(--sc-gutter)}
+      .ce svg{width:min(90vh,58vw);height:auto}
+      .ce .beat h2{font-size:var(--sc-t-xl)}
+      .ce .rg{fill:none;stroke:var(--sc-accent);stroke-width:2}
+      .ce .rg.now{stroke-width:5}
+      .ce .ct{font-family:"Instrument Serif",serif;font-size:120px;fill:var(--sc-ink);text-anchor:middle}
+      .ce .cl{font-family:"Hanken Grotesk",sans-serif;font-size:22px;fill:var(--sc-ink-soft);text-anchor:middle}
+      @media(max-width:860px){.ce .vis{place-items:start center;padding-top:11vh}.ce svg{width:min(92vw,46vh)}}</style>
+      <svg viewBox="0 0 1000 1000" aria-hidden="true"><g id="ceG"></g><text class="ct" x="500" y="535" id="ceN">0</text><text class="cl" x="500" y="580">of ${C.length} in 2026</text></svg>`;
+    const sec = scene(body, beats, vis, { cls: "ce", label: "Certifications", span: 4.2 });
+    const g = sec.querySelector("#ceG"), num = sec.querySelector("#ceN"), rs = [];
+    C.forEach((c, i) => { const r = 170 + i * 36, L = 2 * Math.PI * r; const e = document.createElementNS(NS, "circle");
+      e.setAttribute("class", "rg"); e.setAttribute("cx", 500); e.setAttribute("cy", 500); e.setAttribute("r", r); e.setAttribute("transform", "rotate(-90 500 500)");
+      e.style.strokeDasharray = L; e.style.strokeDashoffset = L; g.appendChild(e); rs.push({ e, L }); });
+    drive(sec, p => { let done = 0; rs.forEach((r, i) => { const t = ease(clamp01((p - i / rs.length) * rs.length * 1.1)); r.e.style.strokeDashoffset = (r.L * (1 - t)).toFixed(1); r.e.classList.toggle("now", t > 0 && t < 1); if (t >= 1) done++; }); num.textContent = done; }, sec.querySelector("[data-sc-stage]"));
+  },
+  /* ---- Education: route drawn across Peninsular Malaysia ---- */
+  map(body, s) {
+    const X = lon => (lon - 99.5) * 100, Y = lat => (6.9 - lat) * 100;
+    const st = s.stops, pts = st.map(o => [X(o.lon), Y(o.lat)]);
+    let route = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 - 40; route += ` Q${mx.toFixed(1)},${my.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`; }
+    const vis = `<style>.ed .sc-stage{background:radial-gradient(100% 80% at 70% 50%,#163023,#0b130f 72%)}
+      .ed .vis{display:grid;place-items:center end;padding-right:max(var(--sc-gutter),4vw)}
+      .ed svg{height:min(88vh,860px);width:auto;max-width:56vw;overflow:visible}
+      .ed .land{fill:#1d3a2a;stroke:#5f8f5a;stroke-width:1.2}
+      .ed .route{fill:none;stroke:var(--sc-accent);stroke-width:3;stroke-linecap:round}
+      .ed .pin circle{fill:var(--sc-accent)}
+      .ed .pin .halo{fill:none;stroke:var(--sc-accent);stroke-width:1.5}
+      .ed .pin text{font-family:"Hanken Grotesk",sans-serif;font-size:13px;fill:#eef0e6;paint-order:stroke;stroke:#0b130f;stroke-width:4px}
+      .ed .sea{font-family:"Instrument Serif",serif;font-style:italic;font-size:18px;fill:#5f8f5a}
+      @media(max-width:860px){.ed .vis{place-items:start center;padding:8vh 0 0}.ed svg{height:56vh;max-width:none}}</style>
+      <svg viewBox="40 0 460 580" role="img" aria-label="Map of Peninsular Malaysia with the route from Tapah to Gambang to Kuantan to Damansara">
+        <path class="land" d="M61.9,45.8 L63.8,41.1 L66.1,25.8 L67.7,22.8 L71.7,21.3 L76.1,21.7 L84.5,35.0 L106.4,43.2 L112.9,45.2 L121.6,41.9 L125.4,44.0 L129.4,47.4 L131.7,56.8 L137.4,65.5 L148.9,64.2 L152.9,65.5 L155.4,65.7 L157.6,73.4 L158.7,86.6 L157.6,94.4 L149.3,105.4 L148.2,112.9 L152.5,117.5 L158.2,122.5 L161.4,126.3 L164.8,125.7 L169.1,123.1 L173.0,116.6 L175.7,111.1 L190.4,104.8 L205.6,99.2 L207.7,99.8 L210.1,102.3 L215.0,110.4 L217.8,112.1 L222.0,112.9 L229.1,112.1 L237.4,107.5 L241.7,98.9 L243.6,92.1 L255.5,80.3 L256.8,71.5 L260.1,65.8 L277.4,69.7 L284.0,72.8 L303.4,103.7 L329.0,125.5 L339.9,133.6 L348.2,137.5 L359.7,149.2 L369.7,163.8 L391.6,205.0 L395.4,223.1 L396.9,250.7 L392.1,292.3 L386.2,313.1 L387.3,322.9 L395.4,337.9 L392.9,352.1 L394.5,363.9 L393.9,396.7 L398.5,406.3 L403.7,412.5 L431.2,432.0 L433.2,439.2 L446.8,463.9 L471.9,517.7 L478.8,541.9 L478.0,548.4 L475.0,551.1 L467.6,553.5 L461.5,548.8 L459.4,545.4 L460.1,541.2 L457.6,537.0 L451.6,532.1 L448.1,527.6 L449.1,535.0 L449.2,544.5 L441.5,545.3 L431.7,542.3 L419.5,545.0 L405.0,556.7 L398.0,557.1 L392.7,547.0 L390.0,540.2 L385.7,535.4 L339.7,510.8 L322.7,504.4 L304.8,485.8 L264.6,465.2 L239.0,445.1 L228.1,432.6 L202.0,421.6 L190.7,408.7 L185.1,406.1 L179.6,401.5 L185.4,388.9 L183.0,375.8 L180.0,364.7 L161.5,342.8 L152.5,327.5 L135.1,312.3 L128.2,303.6 L121.5,293.4 L125.7,289.8 L129.6,287.7 L126.0,280.3 L116.1,267.4 L111.5,252.7 L111.5,224.8 L97.3,185.6 L85.3,131.2 L87.4,112.2 L84.3,91.6 L76.3,71.7 L65.8,57.6 L61.9,45.8 Z"/>
+        <text class="sea" x="400" y="230">South China Sea</text><text class="sea" x="52" y="420">Strait of Malacca</text>
+        <path class="route" id="edR" d="${route}"/>
+        ${st.map((o, i) => `<g class="pin" id="edP${i}" style="opacity:0"><circle class="halo" cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="12"/><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="5"/><text x="${(pts[i][0] + (i === 2 ? 14 : i === 1 ? -14 : 14)).toFixed(1)}" y="${(pts[i][1] + (i === 1 ? 20 : i === 2 ? -12 : 4)).toFixed(1)}" text-anchor="${i === 1 ? "end" : "start"}">${esc(o.area)}</text></g>`).join("")}
+      </svg>`;
+    const beats = st.map(o => ({ k: o.place, y: o.years, h: o.h, b: o.b }));
+    const sec = scene(body, beats, vis, { cls: "ed", label: "Education route" });
+    const R = sec.querySelector("#edR"), L = R.getTotalLength ? R.getTotalLength() : 600;
+    R.style.strokeDasharray = L; R.style.strokeDashoffset = L;
+    const pins = st.map((_, i) => sec.querySelector("#edP" + i));
+    drive(sec, p => { const n = st.length, t = clamp01((p - 0.04) / 0.86);
+      R.style.strokeDashoffset = (L * (1 - t)).toFixed(1);
+      pins.forEach((pin, i) => { const at = i / (n - 1); pin.style.opacity = clamp01((t - at + 0.06) * 12).toFixed(2); });
+    }, sec.querySelector("[data-sc-stage]"));
+    band(body, "seedlings.webp", 1800, 1174, "Young seedlings sprouting from dark soil", "Roots first, then rings", "left");
+    flowList(body, "Qualifications", "", S.education);
+  },
+  /* ---- Beyond: photo bands and lists ---- */
+  beyond(body, s) {
+    band(body, "sprout.webp", 1400, 787, "A small seedling growing from a ball of soil", "Small things, done regularly", "up");
+    flowList(body, "Music, <em>service</em> and photography", "", S.beyond);
+  }
+};
+
+function loadScripts(list) {
+  return list.reduce((pr, src) => pr.then(() => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); })), Promise.resolve());
+}
+
+/* ---------- router: #home or #<story id>. One engine mount per view. ---------- */
+function route() {
+  const id = (location.hash || "#home").slice(1);
+  if (inst && inst.destroy) inst.destroy();
+  loops.forEach(f => f()); loops = [];
+  main.innerHTML = "";
+  const story = S.stories.some(s => s.id === id);
+  try { story ? viewStory(id) : viewHome(); }
+  catch (e) { console.error(e); main.innerHTML = `<p role="alert" style="padding:20vh var(--sc-gutter)">This page could not be shown. <a href="#home">Back to home</a></p>`; }
+  document.getElementById("barBack").hidden = !story;
+  document.title = story ? `${S.stories.find(s => s.id === id).kicker}: Ahmad Farhan` : "Ahmad Farhan Portfolio";
+  window.scrollTo(0, 0);
+  inst = window.ScrollCraft ? ScrollCraft.mount(document.body) : null;
+}
+window.addEventListener("hashchange", route);
+window.__route = route;
+}
+</script>
+<script src="scrollcraft.js"></script>
+<script>window.__route();</script>
+</body>
+</html>
