@@ -575,9 +575,16 @@ function route() {
   catch (e) { console.error(e); main.innerHTML = `<p role="alert" style="padding:20vh var(--sc-gutter)">This page could not be shown. <a href="#home">Back to home</a></p>`; }
   document.getElementById("barBack").hidden = !story;
   document.title = story ? `${S.stories.find(s => s.id === id).kicker}: Ahmad Farhan` : "Ahmad Farhan Portfolio";
-  window.scrollTo(0, 0);
+  /* always open a view at the very top. behavior:"instant" because scrollcraft.css
+     sets scroll-behavior:smooth, which would turn this into a glide that gets cut off
+     part-way down while the new view lays out. Repeat after mount and next frames. */
+  const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  toTop();
   inst = window.ScrollCraft ? ScrollCraft.mount(document.body) : null;
+  toTop();
+  requestAnimationFrame(() => { toTop(); requestAnimationFrame(toTop); });
 }
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.addEventListener("hashchange", route);
 window.__route = route;
 }
