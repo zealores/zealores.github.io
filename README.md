@@ -11,3 +11,5 @@ All text lives in the `window.SITE` block near the end of `index.html`: mileston
 - VP28 structure: RCSB Protein Data Bank entry 2ED6
 - Photos from Unsplash (Unsplash License): Gabriel Jimenez, Sushobhan Badhai, The Simple Travel, Mandy Naleli, Dan Roizer, Hannes Knutsson, Franziska, Energie-portal.sk, Anthony Camp
 - Map outline: Natural Earth (public domain)
+
+Live at https://zealores.github.io
